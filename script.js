@@ -155,7 +155,7 @@ sumDigitsInput.addEventListener('input', (e) => {
 function averageDigits(input) {
   let num = 0
   for (let i = 0; i < input.length; i++) {
-    num += parseFloat(input[i])
+    num += Number(input[i])
   }
 
   averageDigitsOutput.innerHTML = num / input.length || 0
@@ -272,9 +272,9 @@ harshadNumberInput.addEventListener('input', (e) => {
 
 function wholeFractionalNumber(whole, fractional) {
   if (!whole && !fractional) return
-  let num = whole ? whole.split() : []
-  let num2 = fractional ? fractional.split() : []
-  let whole1 = 0
+  let num = whole ? whole.split('') : []
+  let num2 = fractional ? fractional.split('') : []
+  let whole1 = 0 
   let fractional1 = 0
   for (let i = 0; i < num.length; i++) {
     let pow = num.length - i - 1
@@ -283,8 +283,7 @@ function wholeFractionalNumber(whole, fractional) {
   for (let i = 0; i < num2.length; i++) {
     fractional1 += num2[i] * Math.pow(10, -(i + 1))
   }
-
-  wholeFractionalNumberOutput.innerHTML = `Number : ${whole1 + fractional1}`
+  wholeFractionalNumberOutput.innerHTML = `Number : ${(whole1 ? whole1:'') + (fractional1 ? Number(fractional1.toFixed(10)):'')  }`
 }
 
 wholeNumberInput.addEventListener('input', () => {
